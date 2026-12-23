@@ -16,13 +16,15 @@ $$('[data-glyph]').forEach((el) => (el.innerHTML = glyphSVG({ size: 30, ink: '#b
 const gate = $('#gate');
 if (store.get('bb-gate') !== 'ok') {
   gate.hidden = false;
+  document.documentElement.classList.add('gate-open');
+  const closeGate = () => { gate.hidden = true; document.documentElement.classList.remove('gate-open'); };
   const boxes = ['#g-age', '#g-region', '#g-risk'].map((s) => $(s));
   const sync = () => ($('#g-go').disabled = !boxes.every((b) => b.checked));
   boxes.forEach((b) => b.addEventListener('change', sync));
-  $('#g-go').addEventListener('click', () => { store.set('bb-gate', 'ok'); gate.hidden = true; sfx.stamp(); });
+  $('#g-go').addEventListener('click', () => { store.set('bb-gate', 'ok'); closeGate(); sfx.stamp(); });
   $('#g-no').addEventListener('click', () => {
     $('#g-msg').textContent = "Then the auction room stays locked. You can still read how it works.";
-    setTimeout(() => { gate.hidden = true; $('#seal').disabled = true; $('#bidform').dataset.locked = '1'; }, 1800);
+    setTimeout(() => { closeGate(); $('#seal').disabled = true; $('#bidform').dataset.locked = '1'; }, 1800);
   });
   setTimeout(() => $('#g-age').focus(), 50);
 }
@@ -37,9 +39,13 @@ sb.addEventListener('click', () => {
 
 // ── cursor ──
 if (fine && !reduced) {
-  document.documentElement.classList.add('has-cursor');
-  const c = $('#cursor'); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
+  const c = $('#cursor'); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, armed = false;
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!armed && e.pointerType === 'mouse') { armed = true; cx = x; cy = y; document.documentElement.classList.add('has-cursor'); }
+  }, { passive: true });
+  // if the pointer leaves the window, give the system cursor back
+  document.addEventListener('mouseleave', () => { armed = false; document.documentElement.classList.remove('has-cursor'); });
   addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'));
   document.addEventListener('pointerover', (e) => {
     const h = e.target.closest('a,button,input,select,label,summary,canvas#ex,[role=tab]');

@@ -41,10 +41,14 @@ code{font-family:var(--mono);overflow-wrap:anywhere}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
 
 /* custom cursor */
-#cursor{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;opacity:0;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .3s;mix-blend-mode:normal}
+#cursor{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;opacity:0;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .3s;mix-blend-mode:normal}
 #cursor i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--wax-hi);transition:transform .3s var(--ease)}
 .has-cursor #cursor{opacity:1}
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor input, .has-cursor label, .has-cursor select{cursor:none}
+/* the entry gate always uses the system pointer, so nobody is ever left without a visible mouse */
+.has-cursor #gate, .has-cursor #gate *{cursor:auto}
+.has-cursor #gate label, .has-cursor #gate input, .has-cursor #gate button:not(:disabled){cursor:pointer}
+.gate-open #cursor{display:none}
 #cursor.hover{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(179,18,31,.18);border-color:var(--wax-hi)}
 #cursor.hover i{transform:scale(0)}
 #cursor.drag{width:54px;height:54px;margin:-27px 0 0 -27px;border-style:dashed}
@@ -373,8 +377,9 @@ input:focus,select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 
 .gate-mark{width:76px;margin-bottom:12px}
 .gate-card h2{font-size:40px;font-style:italic;margin-bottom:10px}
 .gate-card p{margin:0 0 14px;color:#e2d6c6}
-.check{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:15px;font-weight:400;color:var(--bone)}
-.check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--wax)}
+.check{display:flex;gap:12px;align-items:flex-start;margin:8px -10px;padding:8px 10px;border-radius:12px;font-size:15px;font-weight:400;color:var(--bone);transition:background .2s}
+.check:hover{background:rgba(217,178,111,.08)}
+.check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--wax);cursor:pointer}
 #g-go{width:100%;margin-top:14px}
 
 /* ═════ RESPONSIVE ═════ */
