@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Bodoni Moda';font-weight:800;font-style:italic;src:url(/site/fonts/bodoni-moda-latin-800-italic.woff2)}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;src:url(/site/fonts/hanken-grotesk-latin-500-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;background:#0b0608;overflow:hidden}
+body{display:grid;place-content:center;text-align:center;color:#efe6d8;background:radial-gradient(70% 60% at 50% 45%,#22090f,#060304)}
+b{display:block;font:800 italic 84px/1.02 'Bodoni Moda';letter-spacing:-.02em;max-width:1100px}
+b.red{color:#e8433a}b.gold{color:#f4dca2}
+small{display:block;font:500 22px 'Hanken Grotesk';color:#d9b26f;margin-bottom:22px}
+.m{width:150px;margin:0 auto 26px}
+.w{font-size:150px;padding:0 .1em;background:linear-gradient(180deg,#f4dca2,#d9b26f 55%,#8a6a33);-webkit-background-clip:text;color:transparent}
+p{font:500 22px 'Hanken Grotesk';color:#a8998a;margin:22px 0 0}
+</style></head><body><div id="c"></div>
+<script type="module">
+import { markSVG } from '/site/js/seal.js';
+const q = new URLSearchParams(location.search);
+const c = document.getElementById('c');
+if (q.get('end')) c.innerHTML = `<div class="m">${markSVG({ size: 150 })}</div><b class="w">BLINDBID</b><b style="font-size:60px;margin-top:6px">Bid blind. <span style="color:#f4dca2">Pay fair.</span></b><p>A sealed-bid launchpad for Solana · demo</p>`;
+else c.innerHTML = `${q.get('k') ? `<small>${q.get('k')}</small>` : ''}<b class="${q.get('c') || ''}">${q.get('t')}</b>`;
+await document.fonts.ready; window.ready = true;
+</script></body></html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLINDBID — Bid blind. Pay fair.</title>
+<meta name="claude:search" content="BLINDBID is a concept Solana launchpad where every bid is sealed, so bots can't see or front-run them, and every winner pays one fair clearing price. The page plays a scroll-driven 3D film, then opens a live simulated sealed-bid auction room, an interactive demand-curve explainer, a bots-versus-sealed-bids comparison, tokenomics and an FAQ. Black velvet, wax red and gold, with Bodoni headlines, like an auction house at midnight.">
+<meta name="description" content="A Solana launchpad where everyone bids in secret and everyone pays the same fair price. No bot can see your bid.">
+<meta name="theme-color" content="#0b0608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23b3121f'/%3E%3Cpath d='M38 100 Q100 44 162 100 Q100 156 38 100Z' fill='none' stroke='%23f4dca2' stroke-width='10'/%3E%3Crect x='22' y='86' width='156' height='28' fill='%230b0608' transform='rotate(-9 100 100)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni-moda-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#room">Skip the film</a>
+<div id="cursor" aria-hidden="true"><i></i></div>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="brand" href="#top" aria-label="BLINDBID home"><span class="glyph" data-glyph></span><b>BLINDBID</b></a>
+  <nav aria-label="Sections">
+    <a href="#room">Auction room</a>
+    <a href="#launches">Launches</a>
+    <a href="#price">Fair price</a>
+    <a href="#bots">Why bots lose</a>
+    <a href="#security">Security</a>
+    <a href="#token">$BLIND</a>
+    <a href="#projects">For projects</a>
+  </nav>
+  <button id="sound" class="iconbtn" aria-pressed="false" aria-label="Sound off"><span class="bars"><i></i><i></i><i></i><i></i></span><em>Sound</em></button>
+  <a class="btn small" href="#room">Place a bid</a>
+  <button id="menu" class="iconbtn menu" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><span></span><span></span></button>
+</header>
+<div id="sheet" hidden>
+  <a href="#room">Auction room</a><a href="#launches">Launches</a><a href="#price">Fair price</a><a href="#bots">Why bots lose</a>
+  <a href="#security">Security</a><a href="#token">$BLIND</a><a href="#projects">For projects</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+</div>
+
+<main id="top">
+
+<!-- ═══════════════ THE FILM ═══════════════ -->
+<section id="film" aria-label="The film: how a launch goes wrong, and how BLINDBID fixes it">
+  <div class="stage">
+    <div class="screens" aria-hidden="true"></div>
+    <div class="veil"></div>
+    <div class="title-lockup" data-beat="0,1.6">
+      <div class="mark-xl" data-mark></div>
+      <h1><span class="w">BLIND</span><span class="w">BID</span></h1>
+      <p class="lede">The Solana launchpad where every bid is sealed, so bots can't see the bids or jump ahead of them, and everyone pays the same fair price.</p>
+      <p class="cue"><span>Scroll to play the film</span><i></i></p>
+    </div>
+    <div class="captions" aria-live="off">
+      <div class="cap" data-beat="1.9,3.5"><small>14:00:00.000 · a new token goes live</small><b>Launch day.</b></div>
+      <div class="cap" data-beat="3.6,5.5"><small>in the first second</small><b>600 bots buy it.</b><span>They see every order coming and jump ahead of it.</span></div>
+      <div class="cap" data-beat="5.6,6.6"><b>Then you arrive.</b></div>
+      <div class="cap red" data-beat="6.7,8.1"><b>You buy the top.</b><span>They sell it to you.</span></div>
+      <div class="cap" data-beat="8.25,10.2"><small>stop</small><b>What if nobody could see the bids?</b></div>
+      <div class="cap" data-beat="10.5,13.2"><small>BLINDBID</small><b>Every bid goes into a sealed vault.</b><span>Price and size stay hidden, even from us.</span></div>
+      <div class="cap" data-beat="13.3,16.2"><b>The bots are blind.</b><span>Being first is worth nothing now.</span></div>
+      <div class="count" data-beat="16.2,18.2"><b data-n="16.5">3</b><b data-n="17.3">2</b><b data-n="18.1">1</b></div>
+      <div class="cap gold" data-beat="18.3,21.6"><small>the window closes</small><b>Every bid opens at once.</b></div>
+      <div class="cap" data-beat="22.3,24.8"><b>Highest bids win,</b><span>until the tokens for sale run out.</span></div>
+      <div class="cap red" data-beat="25,27"><small>the clearing price</small><b>One line. One price.</b></div>
+      <div class="cap gold" data-beat="27.1,29.2"><b>Every winner pays the same.</b><span>Anything you bid above it comes back to you.</span></div>
+      <div class="cap" data-beat="29.4,32.6"><b>The token opens calmly.</b><span>Part of the money and tokens seeds the trading pool, automatically.</span></div>
+      <div class="cap end" data-beat="33.2,37"><div class="mark-sm" data-mark></div><b>Bid blind.<br><em>Pay fair.</em></b><a class="btn" href="#room">Enter the auction room</a></div>
+    </div>
+    <ol class="rail" aria-hidden="true">
+      <li data-ch="0"><span>Frenzy</span></li><li data-ch="1"><span>Sealed</span></li><li data-ch="2"><span>Reveal</span></li><li data-ch="3"><span>One price</span></li><li data-ch="4"><span>Launch</span></li>
+    </ol>
+    <div class="timecode" aria-hidden="true"><span id="tc">00:00</span> / 00:36</div>
+  </div>
+  <!-- reduced-motion version: stills + captions -->
+  <div class="stills">
+    <figure><div class="ph" data-poster="0"></div><figcaption><b>Launch day.</b> A new token goes live and 600 bots buy it in the first second. They see every order coming and jump ahead of it. You arrive last and buy the top.</figcaption></figure>
+    <figure><div class="ph" data-poster="1"></div><figcaption><b>Sealed.</b> On BLINDBID every bid goes into a sealed vault. Price and size stay hidden, even from us. The bots are blind.</figcaption></figure>
+    <figure><div class="ph" data-poster="2"></div><figcaption><b>Reveal.</b> When the window closes, every bid opens at the same moment.</figcaption></figure>
+    <figure><div class="ph" data-poster="3"></div><figcaption><b>One price.</b> Highest bids win until the supply runs out. That line is the price, and every winner pays it. Anything above comes back.</figcaption></figure>
+    <figure><div class="ph" data-poster="4"></div><figcaption><b>Launch.</b> Part of the money and tokens seeds the pool, and the token opens calmly. Bid blind. Pay fair.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══════════════ LIVE AUCTION ROOM ═══════════════ -->
+<section id="room" class="band dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="live-dot"></span> Live demo · simulated wallet, no real money</p>
+      <h2 class="split">The auction room</h2>
+      <p class="sub">A real sealed-bid auction runs here on a loop: 45 seconds of bidding, then the reveal. Watch bids drop into the vault, unreadable. Seal your own, then watch every bid open at once.</p>
+    </header>
+    <div class="room">
+      <div class="vault-view">
+        <canvas id="roomgl" aria-label="3D view of the vault filling with sealed bids"></canvas>
+        <div id="roomfallback" hidden></div>
+        <div class="hud">
+          <div class="phase"><span id="phase">Bidding open</span><b id="clock">01:00</b></div>
+          <div class="hudstats"><span><b id="nbids">0</b> sealed bids</span><span><b id="nsol">0</b> SOL in deposits</span></div>
+        </div>
+        <div class="feed" aria-label="What the public, and the bots, can see">
+          <p>What bots see</p>
+          <ol id="feed"></ol>
+        </div>
+        <div id="reveal-big" class="reveal-big" hidden></div>
+      </div>
+      <aside class="panel" aria-labelledby="bidh">
+        <div class="lot">
+          <div class="lotseal" id="lotseal"></div>
+          <div><p class="lotname">Lanternfish</p><p class="muted">$LANT · 1,000,000 tokens for sale · minimum 0.020 SOL per 1,000</p></div>
+        </div>
+        <form id="bidform" autocomplete="off">
+          <h3 id="bidh">Your sealed bid</h3>
+          <label for="bprice">Highest price you'd pay, in SOL per 1,000 tokens</label>
+          <div class="range"><input id="bprice" type="range" min="0" max="40" step="1" value="12"><output id="bprice-o">0.044</output></div>
+          <label for="bamt">How many tokens</label>
+          <div class="range"><input id="bamt" type="range" min="10000" max="150000" step="5000" value="40000"><output id="bamt-o">40,000</output></div>
+          <dl class="sum">
+            <div><dt>Most you could pay</dt><dd id="bmax">1.76 SOL</dd></div>
+            <div><dt>Deposit (fixed size)</dt><dd id="bdep">5 SOL</dd></div>
+            <div><dt>Wallet (simulated)</dt><dd id="bwal">25.00 SOL</dd></div>
+          </dl>
+          <p class="hint">Deposits come in fixed sizes (0.1, 0.5, 1, 5, 10, 50, 100 SOL), so your deposit doesn't give away your bid.</p>
+          <button class="btn wax" id="seal" type="submit"><span>Seal my bid</span></button>
+          <div id="mycommit" class="commit" hidden>
+            <p>Sealed. This is all anyone can see:</p>
+            <code id="myhash"></code>
+            <p class="muted">Your secret (price, amount, salt) stays in this browser until the reveal.</p>
+          </div>
+        </form>
+        <div id="result" class="result" hidden></div>
+      </aside>
+    </div>
+    <div class="curvebox" id="roomcurve" hidden>
+      <canvas id="roomcurve-c" aria-label="Demand curve of the revealed bids with the clearing price"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ LAUNCHES ═══════════════ -->
+<section id="launches" class="band velvet">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Launches</p>
+      <h2 class="split">Every launch gets a seal.</h2>
+      <p class="sub">Each seal is generated from the launch's name, so no two look the same. <span class="muted">These are sample launches for the demo.</span></p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Launch status">
+      <button role="tab" aria-selected="true" data-tab="live" id="tab-live">Live</button>
+      <button role="tab" aria-selected="false" data-tab="soon" id="tab-soon">Upcoming</button>
+      <button role="tab" aria-selected="false" data-tab="past" id="tab-past">Past</button>
+    </div>
+    <div class="cards" id="cards" role="tabpanel" aria-labelledby="tab-live"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAIR PRICE ═══════════════ -->
+<section id="price" class="band dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">How the fair price works</p>
+      <h2 class="split">Drag the bids. Watch the price.</h2>
+      <p class="sub">Bids line up from highest to lowest. Walk along them until the tokens for sale run out. Wherever that happens is the price, and <em>every</em> winner pays it.</p>
+    </header>
+    <div class="explainer">
+      <div class="ex-chart">
+        <canvas id="ex" aria-label="Interactive demand curve. Drag bars up and down to change bids."></canvas>
+        <p class="ex-tip">Drag any bar up or down</p>
+      </div>
+      <div class="ex-side">
+        <div class="bigstat"><span>Clearing price</span><b id="ex-price">0.000</b><small>SOL per token</small></div>
+        <label for="ex-supply">Tokens for sale</label>
+        <div class="range"><input id="ex-supply" type="range" min="20" max="160" step="5" value="90"><output id="ex-supply-o">90k</output></div>
+        <div class="ex-buttons"><button class="btn ghost small" id="ex-random">Shuffle bids</button><button class="btn ghost small" id="ex-sybil">Split a whale into 5 wallets</button></div>
+        <ul class="ex-legend">
+          <li><i class="k-win"></i>Wins everything they asked for</li>
+          <li><i class="k-mar"></i>At the price line: shares what's left, by size</li>
+          <li><i class="k-lose"></i>Below the price: full refund</li>
+        </ul>
+        <p class="ex-note" id="ex-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BOTS VS BLINDBID ═══════════════ -->
+<section id="bots" class="band wax">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Why bots lose</p>
+      <h2 class="split">Speed only pays if you can see.</h2>
+    </header>
+    <div class="versus">
+      <figure class="vs">
+        <figcaption><b>A normal launch</b><span>First come, first served</span></figcaption>
+        <canvas id="vs-a" aria-label="Simulation: bots buy first and sell to the late human"></canvas>
+        <dl><div><dt>Bots' average price</dt><dd id="vs-a-bot">–</dd></div><div><dt>Your price</dt><dd id="vs-a-you" class="bad">–</dd></div></dl>
+      </figure>
+      <figure class="vs">
+        <figcaption><b>BLINDBID</b><span>Sealed bids, one price</span></figcaption>
+        <canvas id="vs-b" aria-label="Simulation: bots bounce off the sealed vault; everyone pays the same price"></canvas>
+        <dl><div><dt>Bots' price</dt><dd id="vs-b-bot">–</dd></div><div><dt>Your price</dt><dd id="vs-b-you" class="good">–</dd></div></dl>
+      </figure>
+    </div>
+    <div class="why">
+      <div><h3>No line to jump</h3><p>Bids are hidden until the window closes, so there's nothing to front-run. Being first is worth nothing.</p></div>
+      <div><h3>No early discount</h3><p>Everyone who wins pays the same clearing price, whether they bid in the first second or the last.</p></div>
+      <div><h3>No sybil advantage</h3><p>Splitting one bid across 100 wallets gets you the same tokens at the same price. Just more fees.</p></div>
+      <div><h3>No instant dump</h3><p>Bots can't buy cheap and sell you the top: there is no "cheap". The pool opens at the clearing price.</p></div>
+    </div>
+    <p class="center"><button class="btn ghost" id="vs-replay">Replay both</button></p>
+  </div>
+</section>
+
+<!-- ═══════════════ SECURITY ═══════════════ -->
+<section id="security" class="band dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Security model</p>
+      <h2 class="split">Sealed today. Zero-knowledge next.</h2>
+      <p class="sub">Version 1 uses <b>commit–reveal</b>: you publish a fingerprint of your bid now and show the bid itself later. Try it:</p>
+    </header>
+    <div class="hashlab">
+      <div class="hl-in">
+        <label for="hl-price">Price, SOL per 1,000 tokens</label><input id="hl-price" inputmode="decimal" value="0.044">
+        <label for="hl-amt">Amount</label><input id="hl-amt" inputmode="numeric" value="40000">
+        <label for="hl-salt">Secret salt (random)</label><div class="saltrow"><input id="hl-salt" value="" spellcheck="false"><button class="btn ghost small" id="hl-new" type="button">New</button></div>
+      </div>
+      <div class="hl-out">
+        <p>Public commitment, posted on chain</p>
+        <code id="hl-hash">…</code>
+        <p class="muted">Change one digit and the fingerprint changes completely. Nobody can work backwards from it, and you can't swap your bid later: the reveal must match.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Commit</b><p>During the window you post the fingerprint plus a fixed-size deposit (0.1, 0.5, 1, 5, 10, 50 or 100 SOL). The deposit only says “somewhere under this much.”</p></li>
+      <li><b>Reveal</b><p>After the window you reveal price, amount and salt. The program checks they match the fingerprint and that the deposit covers the bid.</p></li>
+      <li><b>Clear</b><p>Anyone can trigger the clearing. The program walks the bids from highest price down and sets the single price on chain.</p></li>
+      <li><b>Settle</b><p>Each bid gets its tokens and its refund straight from the program. The project can't touch the money until every bid is settled.</p></li>
+    </ol>
+    <div class="edge">
+      <h3>Edge cases, honestly</h3>
+      <dl>
+        <div><dt>You commit but never reveal</dt><dd>You lose 10% of your deposit (to $BLIND stakers) and get the rest back. Otherwise people could place fake bids and only reveal the ones they like.</dd></div>
+        <div><dt>Your revealed bid breaks the rules</dt><dd>Too low, off the price grid, or more than your deposit covers: treated like a no-show. Breaking it on purpose isn't a free way out.</dd></div>
+        <div><dt>Not enough money comes in</dt><dd>If the raise misses the project's minimum, the launch fails and every revealed bid is refunded in full. The project gets its tokens back.</dd></div>
+        <div><dt>Fewer bids than tokens</dt><dd>Every valid bid is filled. The price is the lowest valid bid, still one price for everyone. Unsold tokens go back to the project.</dd></div>
+        <div><dt>Ties at the price line</dt><dd>Bids exactly at the clearing price share what's left in proportion to their size. Arrival time never matters.</dd></div>
+        <div><dt>Bots in 1,000 wallets</dt><dd>No gain. Same price for everyone, and the share at the line is by size, so splitting changes nothing.</dd></div>
+        <div><dt>What still leaks in v1</dt><dd>The number of bids and their deposit sizes are public. That's why deposits come in fixed sizes. The bids themselves stay hidden until the reveal.</dd></div>
+      </dl>
+    </div>
+    <div class="v2">
+      <div><p class="kicker">Version 2 · design</p><h3>Bids nobody ever sees in the clear, until the auction closes</h3>
+      <p>Instead of a fingerprint, each bid is <b>encrypted</b> to a key that is split among independent guardians. With each bid comes a <b>zero-knowledge proof</b>, in the style of Zcash's shielded pool: “this bid is on the price grid, and my shielded deposit covers it,” proven without showing a number. When the window closes, the guardians decrypt together. No single guardian can peek early. There's no reveal step to skip, so no forfeits are needed, and deposit sizes stop leaking too.</p></div>
+      <ul class="v2list"><li><b>Encrypted bids</b><span>threshold ElGamal to a guardian committee</span></li><li><b>Validity proofs</b><span>range and balance proofs, verified on chain</span></li><li><b>Shielded deposits</b><span>amounts hidden in a note commitment tree</span></li><li><b>Threshold decryption</b><span>t-of-n guardians, at close only</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOKEN ═══════════════ -->
+<section id="token" class="band velvet">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">$BLIND · proposed tokenomics</p>
+      <h2 class="split">Fees in. Fewer tokens out.</h2>
+      <p class="sub">$BLIND isn't live. This is the design we'd launch it with, through a BLINDBID auction of course.</p>
+    </header>
+    <div class="tok">
+      <div class="tok-flow">
+        <div class="flowcol"><h3>Where fees come from</h3><p><b>Listing fee</b> 5 SOL per launch, paid by the project.</p><p><b>Success fee</b> 2% of the money raised, only if the launch clears.</p><p><b>Forfeits</b> 10% of deposits from bids that never revealed.</p></div>
+        <div class="flowarrow" aria-hidden="true"></div>
+        <div class="flowcol"><h3>Where they go</h3>
+          <div class="splitbar"><span style="--w:40" class="burn">40% bought back and burned</span><span style="--w:40" class="stake">40% to stakers</span><span style="--w:20" class="treas">20% treasury</span></div>
+          <p class="muted">Forfeits go 100% to stakers. Burns are visible on chain.</p></div>
+      </div>
+      <div class="alloc">
+        <h3>1,000,000,000 $BLIND</h3>
+        <ul id="alloc"></ul>
+      </div>
+      <div class="tiers">
+        <h3>Staking tiers</h3>
+        <div class="tiergrid" id="tiers"></div>
+        <p class="muted">A guaranteed allocation means a reserved share bought at the clearing price, and only if you bid at or above it. It is capped at 10% of each launch and grows in a straight line with your stake, so splitting your stake across wallets gains nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOR PROJECTS ═══════════════ -->
+<section id="projects" class="band dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">For projects</p>
+      <h2 class="split">Launch to people, not bots.</h2>
+      <p class="sub">Set the rules once. The program runs the auction, sets the price, pays every refund and seeds your pool. Nobody, including you or us, can change the result.</p>
+    </header>
+    <div class="list-launch">
+      <form id="listform" autocomplete="off">
+        <div class="f2"><div><label for="lf-name">Project name</label><input id="lf-name" value="Moth Radio" maxlength="28"></div>
+        <div><label for="lf-tick">Ticker</label><input id="lf-tick" value="$MOTH" maxlength="7"></div></div>
+        <div class="f2"><div><label for="lf-supply">Tokens for sale</label><input id="lf-supply" inputmode="numeric" value="50000000"></div>
+        <div><label for="lf-min">Minimum price (SOL)</label><input id="lf-min" inputmode="decimal" value="0.0004"></div></div>
+        <div class="f2"><div><label for="lf-cap">Minimum raise (SOL)</label><input id="lf-cap" inputmode="decimal" value="2000"></div>
+        <div><label for="lf-win">Bid window</label><select id="lf-win"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="72">3 days</option></select></div></div>
+        <label for="lf-lp">Share of the raise that seeds the pool: <output id="lf-lp-o">20%</output></label>
+        <div class="range"><input id="lf-lp" type="range" min="10" max="50" step="5" value="20"></div>
+        <button class="btn wax" type="submit"><span>Preview my launch</span></button>
+        <p id="lf-msg" class="hint" role="status"></p>
+      </form>
+      <div class="lf-preview">
+        <div id="lf-seal"></div>
+        <dl id="lf-sum"></dl>
+      </div>
+    </div>
+    <ol class="proj-steps">
+      <li><b>List</b><span>Lock tokens for sale plus pool tokens in the program.</span></li>
+      <li><b>Bid window</b><span>Sealed bids for 1 hour to 3 days.</span></li>
+      <li><b>Reveal</b><span>Bidders open their bids, usually 24 hours.</span></li>
+      <li><b>Clear and settle</b><span>One price, all refunds, pool seeded.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════ ROADMAP ═══════════════ -->
+<section id="roadmap" class="band wax">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">Roadmap</p><h2 class="split">From demo to dark pool.</h2></header>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
+
+<!-- ═══════════════ TRAILER ═══════════════ -->
+<section id="trailer" class="band dark">
+  <div class="wrap">
+    <header class="sec-head"><p class="kicker">The trailer · 45 seconds, sound on</p><h2 class="split">Send this to a friend who got sniped.</h2></header>
+    <div class="trailer"><video controls playsinline preload="none" poster="media/trailer-poster.jpg"><source src="media/trailer.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section id="faq" class="band dark">
+  <div class="wrap narrow">
+    <header class="sec-head"><p class="kicker">Questions</p><h2 class="split">Plainly answered.</h2></header>
+    <div class="faq" id="faqlist"></div>
+  </div>
+</section>
+
+<section id="risk" class="band velvet">
+  <div class="wrap narrow">
+    <h2>Read this before you bid on anything</h2>
+    <p><b>Most new tokens lose most of their value.</b> A fair launch price is not a good investment. It only means you weren't front-run on the way in. Only bid what you can afford to lose completely.</p>
+    <p>BLINDBID is a concept and a live <b>demo</b>. The auction room uses a simulated wallet and simulated bidders. Nothing on this page is an offer to sell anything, or financial, legal or tax advice. The smart contract has not been audited and is not deployed to mainnet. Token launches may be restricted where you live. You must be 18 or older.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-mark></div>
+    <p class="foot-tag">Bid blind. <em>Pay fair.</em></p>
+    <p class="muted">BLINDBID · part of the privacy line, alongside THE FOG · Built for Solana · Demo build · 2026</p>
+    <p class="muted small">Film rendered in real time with three.js and encoded frame by frame. Fonts: Bodoni Moda, Hanken Grotesk, JetBrains Mono.</p>
+  </div>
+</footer>
+
+<!-- Age / region gate -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
+  <div class="gate-card">
+    <div class="gate-mark" data-mark></div>
+    <h2 id="gate-h">Before you enter</h2>
+    <p>BLINDBID is a demo. No real money moves, but it shows how real token launches work, and those carry real risk.</p>
+    <label class="check"><input type="checkbox" id="g-age"><span>I am 18 or older.</span></label>
+    <label class="check"><input type="checkbox" id="g-region"><span>Token sales are allowed where I live. They're restricted in some places, including the United States, the United Kingdom and sanctioned countries.</span></label>
+    <label class="check"><input type="checkbox" id="g-risk"><span>I understand most new tokens lose value, and nothing here is financial advice.</span></label>
+    <button class="btn wax" id="g-go" disabled><span>Enter</span></button>
+    <button class="linkbtn" id="g-no">I can't agree to these</button>
+    <p id="g-msg" class="hint" role="status"></p>
+  </div>
+</div>
+
+<noscript><style>#film .stage{display:none}#film .stills{display:grid}</style></noscript>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

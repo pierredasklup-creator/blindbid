@@ -1,0 +1,27 @@
+[package]
+name = "blindbid"
+version = "0.1.0"
+edition = "2021"
+description = "BLINDBID: sealed-bid, uniform-price launch auctions on Solana"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "blindbid"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.31.1", default-features = false, features = ["token", "associated_token"] }
+
+[dev-dependencies]
+solana-program-test = "2.2"
+solana-sdk = "2.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+sha2 = "0.10"
