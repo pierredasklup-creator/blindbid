@@ -1,6 +1,7 @@
 import { markSVG, glyphSVG, launchSealSVG } from './seal.js';
 import { commitmentHash, hex } from './engine.js';
 import { sfx } from './sound.js';
+import { seqPlayer } from './seq.js';
 
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -87,10 +88,20 @@ const observeRise = () => $$('.split,.rise,.alloc').forEach((el) => io.observe(e
 const CH = [[0, 8], [8, 16], [16, 22], [22, 29], [29, 36]], DUR = 36;
 const film = $('#film'), screens = $('.screens', film);
 const variant = () => (innerWidth / innerHeight < 0.8 ? 'mobile' : 'desktop');
-let vids = [], cur = 0, target = 0, built = '', fired = new Set();
+let vids = [], seq = null, cur = 0, target = 0, built = '', fired = new Set();
+// Phones play the film as a frame sequence on a canvas (video seeking is too
+// slow there); larger screens scrub real video.
 function buildVideos() {
   const v = variant(); if (built === v) return; built = v;
-  screens.innerHTML = '';
+  if (seq) { seq.destroy(); seq = null; }
+  screens.innerHTML = ''; vids = [];
+  if (v === 'mobile') {
+    const cv = document.createElement('canvas'); cv.className = 'seq on';
+    screens.appendChild(cv);
+    seq = seqPlayer(cv, { base: 'media/seq-m/', count: 540, fps: 15, poster: 'media/poster0-mobile.jpg' });
+    seq.set(cur);
+    return;
+  }
   vids = CH.map((_, i) => {
     const el = document.createElement('video');
     el.muted = true; el.playsInline = true; el.preload = i < 2 ? 'auto' : 'none'; el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
@@ -105,10 +116,15 @@ function filmProgress() {
   const r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight;
   return Math.min(1, Math.max(0, -r.top / span));
 }
+const beats = $$('[data-beat]', film).map((el) => [el, ...el.dataset.beat.split(',').map(Number)]);
+const counts = $$('.count b', film).map((el) => [el, +el.dataset.n]);
+const rails = $$('.rail li', film);
+const setClass = (el, k, on) => { if (el.classList.contains(k) !== on) el.classList.toggle(k, on); };
 function applyFilm(T) {
   let c = CH.findIndex(([s, e]) => T >= s && T < e); if (c < 0) c = 4;
+  if (seq) seq.set(T);
   vids.forEach((v, i) => {
-    v.classList.toggle('on', i === c);
+    setClass(v, 'on', i === c);
     if (i === c + 1 && v.preload === 'none') { v.preload = 'auto'; v.load(); }
   });
   const v = vids[c];
@@ -117,10 +133,10 @@ function applyFilm(T) {
     const local = Math.min(T - CH[c][0], CH[c][1] - CH[c][0] - 0.04);
     if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - local) > 0.015) { try { v.currentTime = local; } catch {} }
   }
-  $$('[data-beat]', film).forEach((el) => { const [a, b] = el.dataset.beat.split(',').map(Number); el.classList.toggle('in', T >= a && T < b); });
-  $$('.count b', film).forEach((el) => { const n = +el.dataset.n; el.classList.toggle('on', T >= n - 0.3 && T < n + 0.45); el.classList.toggle('off', T >= n + 0.45); });
-  $$('.rail li', film).forEach((li, i) => { const [s, e] = CH[i]; li.style.setProperty('--p', Math.min(1, Math.max(0, (T - s) / (e - s)))); li.classList.toggle('on', i === c); });
-  const tc = $('#tc'); tc.textContent = `00:${String(Math.floor(T)).padStart(2, '0')}`;
+  for (const [el, a, b] of beats) setClass(el, 'in', T >= a && T < b);
+  for (const [el, n] of counts) { setClass(el, 'on', T >= n - 0.3 && T < n + 0.45); setClass(el, 'off', T >= n + 0.45); }
+  rails.forEach((li, i) => { const [s, e] = CH[i]; const p = Math.min(1, Math.max(0, (T - s) / (e - s))).toFixed(3); if (li.style.getPropertyValue('--p') !== p) li.style.setProperty('--p', p); setClass(li, 'on', i === c); });
+  const tc = $('#tc'), tt = `00:${String(Math.floor(T)).padStart(2, '0')}`; if (tc.textContent !== tt) tc.textContent = tt;
   // sound cues when playing forward
   for (const [at, fn] of [[16.5, () => sfx.tick()], [17.3, () => sfx.tick()], [18.1, () => sfx.tick(true)], [18.25, () => sfx.vault()], [10.3, () => sfx.stamp()]]) {
     if (T >= at && !fired.has(at) && T - at < 0.6) { fired.add(at); fn(); }
@@ -130,11 +146,13 @@ function applyFilm(T) {
 if (!reduced) {
   buildVideos();
   addEventListener('resize', () => { buildVideos(); });
+  let last = -1;
   (function tick() {
     target = filmProgress() * DUR;
     cur += (target - cur) * 0.16;
     if (Math.abs(target - cur) < 0.002) cur = target;
-    applyFilm(cur);
+    // only touch the page when the playhead actually moved
+    if (Math.abs(cur - last) > 0.0005) { applyFilm(cur); last = cur; }
     requestAnimationFrame(tick);
   })();
 } else {

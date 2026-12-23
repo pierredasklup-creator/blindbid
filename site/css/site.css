@@ -94,8 +94,9 @@ code{font-family:var(--mono);overflow-wrap:anywhere}
 /* ═════ FILM ═════ */
 #film{position:relative;height:2300vh;background:#000}
 #film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.screens{position:absolute;inset:0}
-.screens video,.screens .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
+.screens{position:absolute;inset:0;background:#000 url(../media/poster0-mobile.jpg) center/cover no-repeat}
+@media (min-aspect-ratio:4/5){.screens{background-image:url(../media/poster0-desktop.jpg)}}
+.screens video,.screens .poster,.screens canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
 .screens .on{opacity:1}
 .veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.55)),linear-gradient(to top,rgba(0,0,0,.55),transparent 38%)}
 [data-beat]{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s,transform .7s var(--ease),filter .7s var(--ease)}
