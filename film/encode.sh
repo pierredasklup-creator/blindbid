@@ -18,3 +18,10 @@ for v in desktop mobile; do
   done
 done
 ls -la $OUT
+
+# Phone frame sequence (the site plays this instead of video on portrait screens):
+# every 2nd frame (15 fps), 540x960 WebP -> site/media/seq-m/000..539.webp
+mkdir -p site/media/seq-m
+ffmpeg -hide_banner -loglevel error -y -framerate 30 -i build/frames/mobile/%05d.jpg \
+  -vf "select=not(mod(n\,2)),scale=540:960" -fps_mode vfr -start_number 0 \
+  -c:v libwebp -quality 58 -compression_level 6 site/media/seq-m/%03d.webp
